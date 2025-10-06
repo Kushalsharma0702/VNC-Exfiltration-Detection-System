@@ -1,0 +1,120 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ML Models (large files - should be versioned separately)
+ml/models/*.pkl
+ml/models/*.h5
+ml/models/*.pt
+ml/models/*.pth
+!ml/models/README.md
+
+# Data directories
+data/*.db
+data/*.sqlite
+data/*.csv
+monitor/pcap/*.pcap
+monitor/alerts/*.json
+training_data/*.pcap
+training_data/*.json
+
+# Logs
+logs/*.log
+*.log
+
+# Reports
+ml/reports/*.json
+ml/reports/*.html
+ml/reports/*.pdf
+ml/reports/*.png
+!ml/reports/README.md
+
+# Features
+ml/features/*.json
+ml/features/*.csv
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Documentation builds
+docs/_build/
+docs/_static/
+docs/_templates/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+.~*
+
+# Secrets
+*.key
+*.pem
+*.cert
+config/secrets.yaml
+config/credentials.json
+
+# Large files
+*.tar.gz
+*.zip
+*.rar
+
+# Database backups
+*.sql
+backups/

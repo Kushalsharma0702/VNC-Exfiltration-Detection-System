@@ -1,0 +1,12 @@
+{
+  "session_id": "test_session_001",
+  "timestamp": "2025-10-07 02:12:33",
+  "total_bytes": 15000000,
+  "duration_seconds": 45.2,
+  "payload_entropy": 7.2,
+  "packet_rate": 125.5,
+  "burst_count": 8,
+  "connection_symmetry": 0.15,
+  "off_hours_ratio": 0.8,
+  "label": 1
+}

@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  # ML Pipeline Service
+  ml-pipeline:
+    build:
+      context: .
+      dockerfile: ml/Dockerfile
+    container_name: vnc_ml_pipeline
+    hostname: ml-pipeline
+    volumes:
+      - ./monitor/pcap:/app/input/pcap:ro
+      - ./monitor/alerts:/app/input/alerts:ro
+      - ./ml/models:/app/models
+      - ./ml/reports:/app/reports
+      - ./ml/features:/app/features
+      - ./data:/app/data
+      - ./logs:/app/logs
+    environment:
+      - MODEL_PATH=/app/models/vnc_detector_v1.pkl
+      - WATCH_MODE=true
+      - NOTIFICATION_ENABLED=false
+      - PYTHONUNBUFFERED=1
+    command: python -u /app/ml/integration.py --config /app/ml/config/production.yaml --watch /app/input/pcap
+    restart: unless-stopped
+    networks:
+      - vnc_net
+
+  # Dashboard Service
+  dashboard:
+    build:
+      context: .
+      dockerfile: dashboard/Dockerfile
+    container_name: vnc_dashboard
+    hostname: dashboard
+    depends_on:
+      - ml-pipeline
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./monitor/alerts:/app/data/alerts:ro
+      - ./monitor/pcap:/app/data/pcap:ro
+      - ./ml/reports:/app/data/reports:ro
+      - ./ml/models:/app/data/models:ro
+    environment:
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+      - STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
+    command: streamlit run /app/dashboard/app.py
+    restart: unless-stopped
+    networks:
+      - vnc_net
+
+  # PostgreSQL Database (Optional - for production)
+  # postgres:
+  #   image: postgres:14
+  #   container_name: vnc_postgres
+  #   environment:
+  #     - POSTGRES_DB=vnc_detection
+  #     - POSTGRES_USER=vnc_user
+  #     - POSTGRES_PASSWORD=change_me_in_production
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"
+  #   restart: unless-stopped
+  #   networks:
+  #     - vnc_net
+
+networks:
+  vnc_net:
+    driver: bridge
+
+# volumes:
+#   postgres_data:

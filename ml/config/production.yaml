@@ -1,0 +1,251 @@
+ml_pipeline:
+  model_path: "ml/models/vnc_detector_v1.pkl"
+  preprocessor_path: "ml/models/preprocessor.pkl"
+  
+  feature_extractor:
+    enable_entropy: true
+    enable_burst_detection: true
+    enable_protocol_features: true
+    vnc_ports: [5900, 5901, 5902, 5903, 5904, 5905, 5906, 5907, 5908, 5909]
+
+  inference:
+    batch_size: 32
+    confidence_threshold: 0.7
+    risk_thresholds:
+      critical: 0.95
+      high: 0.85
+      medium: 0.70
+      low: 0.50
+    
+    # Real-time processing
+    enable_real_time: true
+    processing_timeout_seconds: 10
+
+  retraining:
+    enabled: true
+    schedule: "0 2 * * 0"  # Sunday 2 AM
+    min_new_samples: 100
+    drift_threshold: 0.05
+    validation_threshold: 0.85
+    backup_previous_model: true
+
+feature_engineering:
+  temporal_features:
+    - duration_seconds
+    - inter_arrival_time_mean
+    - inter_arrival_time_std
+    - inter_arrival_time_min
+    - inter_arrival_time_max
+    - inter_arrival_time_p25
+    - inter_arrival_time_p50
+    - inter_arrival_time_p75
+    - inter_arrival_time_p95
+    - packet_rate
+    - time_hour
+    - is_business_hours
+    - is_weekend
+
+  volume_features:
+    - total_bytes
+    - bytes_client_to_server
+    - bytes_server_to_client
+    - packets_total
+    - packets_inbound
+    - packets_outbound
+    - avg_packet_size
+    - packet_size_std
+    - packet_size_variance
+    - packet_size_min
+    - packet_size_max
+    - data_transfer_rate
+
+  protocol_features:
+    - handshake_count
+    - large_packet_count
+    - small_packet_count
+    - screen_update_frequency
+    - input_event_density
+    - clipboard_indicators
+    - potential_file_transfers
+    - large_transfer_detected
+
+  statistical_features:
+    - payload_entropy
+    - byte_distribution_entropy
+    - connection_symmetry
+    - retransmission_rate
+    - tcp_syn_count
+    - tcp_ack_count
+    - tcp_fin_count
+    - tcp_rst_count
+    - tcp_psh_count
+
+  behavioral_features:
+    - burst_count
+    - max_burst_duration
+    - avg_burst_duration
+    - idle_periods_count
+    - activity_rhythm_cv
+    - connection_count
+    - graceful_termination
+
+dashboard:
+  update_interval: 5  # seconds
+  data_retention_days: 90
+  enable_real_time: true
+  enable_notifications: true
+  
+  host: "0.0.0.0"
+  port: 8501
+
+  visualizations:
+    - alert_timeline
+    - risk_heatmap
+    - feature_importance
+    - roc_curve
+    - prediction_distribution
+    - network_graph
+    - time_series_forecast
+
+  alert_display:
+    max_recent_alerts: 50
+    auto_refresh_interval: 10
+    show_pcap_preview: true
+
+reporting:
+  auto_generate: true
+  reports_dir: "ml/reports"
+
+  daily_report:
+    enabled: true
+    time: "08:00"
+    recipients:
+      - "security-team@company.com"
+    formats:
+      - pdf
+      - html
+      - json
+
+  weekly_report:
+    enabled: true
+    day: "monday"
+    time: "09:00"
+    recipients:
+      - "security-team@company.com"
+      - "management@company.com"
+    formats:
+      - pdf
+      - html
+
+  incident_report:
+    auto_generate_on_high_risk: true
+    include_pcap: true
+    include_visualizations: true
+    formats:
+      - json
+      - html
+
+notifications:
+  enabled: true
+  channels:
+    - email
+    # - slack
+    # - webhook
+
+  email:
+    smtp_server: "smtp.company.com"
+    smtp_port: 587
+    from_address: "vnc-monitor@company.com"
+    use_tls: true
+    # username: "your_username"
+    # password: "your_password"
+
+  slack:
+    webhook_url: ""  # Set your Slack webhook URL
+    channel: "#security-alerts"
+    mention_on_critical: "@security-team"
+    enable_rich_formatting: true
+
+  webhook:
+    url: ""  # Set your webhook endpoint
+    method: "POST"
+    headers:
+      Content-Type: "application/json"
+
+  thresholds:
+    notify_on_risk_level:
+      - high
+      - critical
+    rate_limit: 10  # max alerts per hour
+    batch_delay: 60  # seconds to wait before batching
+
+storage:
+  # Database configuration
+  database_type: "sqlite"  # sqlite, postgresql, mysql
+  
+  # SQLite (default)
+  sqlite:
+    path: "data/vnc_detection.db"
+  
+  # PostgreSQL (production)
+  postgresql:
+    host: "localhost"
+    port: 5432
+    database: "vnc_detection"
+    username: "vnc_user"
+    password: "change_me"
+    
+  # Data retention
+  features_db: "data/features.db"
+  alerts_db: "data/alerts.db"
+  pcap_retention_days: 30
+  reports_retention_days: 365
+  model_versions_to_keep: 5
+
+monitoring:
+  # System health monitoring
+  enable_health_checks: true
+  health_check_interval: 60  # seconds
+  
+  metrics:
+    - prediction_latency
+    - feature_extraction_time
+    - model_accuracy
+    - alert_rate
+    - false_positive_rate
+  
+  logging:
+    level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+    file: "logs/ml_pipeline.log"
+    max_size_mb: 100
+    backup_count: 10
+    format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+security:
+  # Authentication
+  enable_authentication: false
+  api_key_required: false
+  
+  # Encryption
+  encrypt_sensitive_data: true
+  encryption_key_path: "config/encryption.key"
+  
+  # Rate limiting
+  enable_rate_limiting: true
+  max_requests_per_minute: 60
+
+integration:
+  # Integration with existing monitor
+  monitor_pcap_dir: "monitor/pcap"
+  monitor_alerts_dir: "monitor/alerts"
+  
+  # Watch for new files
+  watch_mode: true
+  watch_interval: 5  # seconds
+  
+  # Fusion logic
+  decision_fusion:
+    enabled: true
+    strategy: "weighted"  # weighted, majority, ml_only, rules_only
+    ml_weight: 0.7
+    rules_weight: 0.3

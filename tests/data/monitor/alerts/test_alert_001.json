@@ -1,0 +1,12 @@
+{
+  "timestamp": "2025-10-07 02:12:33",
+  "session_id": "test_session_001",
+  "source_ip": "192.168.1.50",
+  "dest_ip": "172.25.0.10",
+  "dest_port": 5900,
+  "alert_type": "large_transfer",
+  "severity": "high",
+  "total_bytes": 15000000,
+  "duration": 45.2,
+  "description": "Large data transfer detected on VNC connection"
+}

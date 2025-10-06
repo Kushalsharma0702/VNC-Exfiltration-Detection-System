@@ -1,0 +1,38 @@
+ml_pipeline:
+  model_path: "ml/models/vnc_detector_dev.pkl"
+  
+  inference:
+    confidence_threshold: 0.6  # Lower threshold for testing
+    risk_thresholds:
+      critical: 0.90
+      high: 0.75
+      medium: 0.60
+      low: 0.40
+
+dashboard:
+  update_interval: 10
+  data_retention_days: 30
+  host: "localhost"
+  port: 8501
+
+reporting:
+  auto_generate: false
+  reports_dir: "ml/reports/dev"
+
+notifications:
+  enabled: false
+
+storage:
+  database_type: "sqlite"
+  sqlite:
+    path: "data/dev_vnc_detection.db"
+  pcap_retention_days: 7
+
+monitoring:
+  logging:
+    level: "DEBUG"
+    file: "logs/ml_pipeline_dev.log"
+
+integration:
+  monitor_pcap_dir: "monitor/pcap"
+  watch_mode: false
