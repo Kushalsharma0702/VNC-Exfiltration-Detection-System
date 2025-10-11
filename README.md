@@ -304,11 +304,6 @@ Access at: `http://localhost:8501`
    - Traffic visualization
    - Recommended actions
 
-3. **Model Performance**
-   - Accuracy metrics
-   - ROC/PR curves
-   - Feature importance
-   - Drift detection
 
 4. **Reports**
    - Generate on-demand reports
